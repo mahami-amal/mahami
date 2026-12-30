@@ -1,0 +1,130 @@
+<!DOCTYPE html> <!-- أعرّف نوع المستند -->
+<html lang="ar" dir="rtl"> <!-- أضبط لغة الصفحة واتجاهها -->
+<head> <!-- أبدأ رأس الصفحة -->
+<meta charset="UTF-8"> <!-- أضبط ترميز الحروف -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- أضبط العرض على الجوال -->
+<title>مهامي</title> <!-- أكتب اسم التطبيق -->
+ <!-- أربط إعدادات التطبيق -->
+<meta name="theme-color" content="#0f2340"> <!-- أحدد لون شريط التطبيق -->
+<link rel="apple-touch-icon" href="icons/icon-192.png"> <!-- أربط أيقونة الآيفون -->
+<style>* { box-sizing: border-box; } /* أحسب الحشوة ضمن العرض */
+body { margin: 0; font-family: Tahoma, Arial, sans-serif; background: #eef1f5; color: #16283f; } /* أضبط خط الصفحة ولونها الرسمي */
+body.dark { background: #0b1626; color: #eef1f5; } /* ألوان الوضع الليلي */
+.app { max-width: 720px; margin: 0 auto; padding: 20px; } /* أحدد عرض التطبيق ووسطه */
+.top { display: flex; justify-content: space-between; align-items: center; } /* أرتب الشريط العلوي */
+.logo { color: #0f2340; letter-spacing: 2px; border-bottom: 3px solid #c9a24b; padding-bottom: 6px; } /* أنسق اسم التطبيق بخط ذهبي */
+body.dark .logo { color: #ffffff; } /* أبيّض الاسم في الليلي */
+.card { background: #ffffff; border: 1px solid #d7dee8; border-radius: 14px; padding: 18px; margin: 14px 0; box-shadow: 0 4px 16px rgba(15,35,64,.08); } /* أنسق البطاقات البيضاء */
+body.dark .card { background: #13263f; border-color: #2a405c; } /* أنسق البطاقات في الليلي */
+input { width: 100%; padding: 12px; margin: 6px 0; border: 1px solid #b9c4d3; border-radius: 10px; font-size: 16px; } /* أنسق حقول الإدخال */
+button { background: #0f2340; color: #ffffff; border: 0; border-radius: 10px; padding: 11px 18px; margin: 6px 4px; cursor: pointer; font-size: 15px; } /* أنسق الأزرار الكحلية */
+button.gold, button.active { background: #c9a24b; color: #16283f; } /* أميز الزر الذهبي والمختار */
+.hidden { display: none; } /* أخفي العنصر */
+.error { color: #b3261e; } /* ألون رسالة الخطأ */
+.reminder { background: #fdf6e0; border: 1px solid #c9a24b; border-radius: 10px; padding: 10px; color: #5c4a12; } /* أنسق صندوق التذكير */
+.progress { height: 12px; background: #d7dee8; border-radius: 99px; overflow: hidden; } /* أنسق خلفية شريط التقدم */
+#progress-fill { height: 100%; width: 0; background: #c9a24b; transition: width .3s; } /* أنسق تعبئة شريط التقدم */
+.filters { text-align: center; } /* أوسط أزرار الفلترة */
+#habit-list { list-style: none; padding: 0; } /* أشيل نقاط القائمة */
+.habit { display: flex; align-items: center; gap: 10px; background: #ffffff; border: 1px solid #d7dee8; border-radius: 12px; padding: 12px; margin: 8px 0; } /* أنسق سطر المهمة */
+body.dark .habit { background: #13263f; border-color: #2a405c; } /* أنسق سطر المهمة في الليلي */
+.habit.done .habit-name { text-decoration: line-through; opacity: .6; } /* أشطب اسم المنجز */
+.habit-name { flex: 1; } /* آخذ باقي عرض السطر للاسم */
+.habit-time { color: #5b6b7f; font-size: 13px; } /* أنسق وقت المهمة */
+.check-btn { width: 38px; height: 38px; border-radius: 50%; padding: 0; } /* أنسق زر الإنجاز الدائري */
+.delete-btn { background: transparent; color: #b3261e; padding: 6px; } /* أنسق زر الحذف */
+.day-box { border-top: 1px solid #d7dee8; padding: 10px 0; } /* أفصل أيام السجل */
+@media (max-width: 600px) { .app { padding: 12px; } } /* أضبط الحشوة على الجوال */
+</style> <!-- أربط ملف التنسيق -->
+</head> <!-- أنهي رأس الصفحة -->
+<body> <!-- أبدأ جسم الصفحة -->
+<main class="app"> <!-- أبدأ حاوية التطبيق -->
+<header class="top"> <!-- أبدأ الشريط العلوي -->
+<h1 class="logo">مهامي</h1> <!-- أعرض اسم التطبيق -->
+<button id="theme-btn" type="button">🌙</button> <!-- زر الوضع الليلي -->
+</header> <!-- أنهي الشريط العلوي -->
+<section id="auth-box" class="card"> <!-- صندوق تسجيل الدخول -->
+<h2>أهلًا بك في مهامي</h2> <!-- عنوان الترحيب -->
+<input id="auth-name" type="text" placeholder="الاسم"> <!-- حقل الاسم -->
+<input id="auth-email" type="email" placeholder="الإيميل"> <!-- حقل الإيميل -->
+<input id="auth-password" type="password" placeholder="كلمة السر"> <!-- حقل كلمة السر -->
+<button id="register-btn" type="button">إنشاء حساب</button> <!-- زر إنشاء الحساب -->
+<button id="login-btn" type="button" class="gold">تسجيل الدخول</button> <!-- زر تسجيل الدخول -->
+<p id="auth-error" class="error hidden"></p> <!-- مكان رسالة الخطأ -->
+</section> <!-- أنهي صندوق الدخول -->
+<section id="main-box" class="hidden"> <!-- صندوق التطبيق بعد الدخول -->
+<div class="card"> <!-- بطاقة الترحيب -->
+<p id="greeting"></p> <!-- مكان رسالة الترحيب -->
+<p id="today-date"></p> <!-- مكان تاريخ اليوم -->
+<p id="live-time"></p> <!-- مكان الوقت المباشر -->
+<button id="notify-btn" type="button">فعّلي التنبيه</button> <!-- زر تفعيل التنبيه -->
+<button id="logout-btn" type="button">تسجيل الخروج</button> <!-- زر تسجيل الخروج -->
+<p id="reminder" class="reminder hidden"></p> <!-- مكان تذكير غير المنجز -->
+</div> <!-- أنهي بطاقة الترحيب -->
+<div class="card"> <!-- بطاقة التقدم -->
+<p><span id="done-count">0</span> من <span id="total-count">0</span> | <span id="progress-text">0%</span> | أيام متتالية: <span id="streak-count">0</span></p> <!-- أعرض العداد والنسبة والسلسلة -->
+<div class="progress"><div id="progress-fill"></div></div> <!-- شريط نسبة الإنجاز -->
+</div> <!-- أنهي بطاقة التقدم -->
+<form id="habit-form" class="card"> <!-- نموذج إضافة مهمة -->
+<input id="habit-input" type="text" placeholder="مثال: أقرأ وردي"> <!-- حقل اسم المهمة -->
+<input id="habit-time" type="time"> <!-- حقل وقت اختياري للمهمة -->
+<button type="submit">أضيفي</button> <!-- زر إضافة المهمة -->
+<p id="form-error" class="error hidden">اكتبي اسم المهمة أولًا</p> <!-- رسالة خطأ الإضافة -->
+</form> <!-- أنهي نموذج الإضافة -->
+<div class="filters"> <!-- أزرار الفلترة -->
+<button class="filter-btn active" data-filter="all" type="button">الكل</button> <!-- فلتر كل المهام -->
+<button class="filter-btn" data-filter="todo" type="button">الباقي</button> <!-- فلتر غير المنجز -->
+<button class="filter-btn" data-filter="done" type="button">المنجز</button> <!-- فلتر المنجز -->
+</div> <!-- أنهي أزرار الفلترة -->
+<ul id="habit-list"></ul> <!-- قائمة مهام اليوم -->
+<p id="empty-message" class="hidden">أضيفي أول مهمة</p> <!-- رسالة القائمة الفاضية -->
+<div class="card"> <!-- بطاقة السجل الشهري -->
+<h2>سجل الشهر</h2> <!-- عنوان السجل الشهري -->
+<input id="month-input" type="month"> <!-- اختيار الشهر والسنة -->
+<button id="history-btn" type="button">اعرضي السجل</button> <!-- زر عرض السجل -->
+<p id="history-summary"></p> <!-- ملخص إنجاز الشهر -->
+<div id="history-list"></div> <!-- قائمة أيام الشهر -->
+</div> <!-- أنهي بطاقة السجل -->
+</section> <!-- أنهي صندوق التطبيق -->
+</main> <!-- أنهي حاوية التطبيق -->
+<script>const themeBtn = document.getElementById("theme-btn"); // أجيب زر الوضع الليلي
+function applyTheme(isDark) { document.body.classList.toggle("dark", isDark); themeBtn.textContent = isDark ? "☀️" : "🌙"; } // أطبق الوضع الليلي أو النهاري
+let darkMode = localStorage.getItem("darkMode") === "true"; // أقرأ اختيار الوضع المحفوظ
+applyTheme(darkMode); // أطبق الوضع عند الفتح
+themeBtn.addEventListener("click", function () { darkMode = !darkMode; applyTheme(darkMode); localStorage.setItem("darkMode", darkMode); }); // أبدل الوضع وأحفظه
+const today = new Date(); // أجيب تاريخ اليوم
+function dateKey(d) { return d.toISOString().slice(0, 10); } // أحول التاريخ لنص يوم
+const todayStr = dateKey(today); // أخزن تاريخ اليوم نصًا
+document.getElementById("today-date").textContent = today.toLocaleDateString("ar-SA", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); // أعرض تاريخ اليوم بالعربي
+function tickClock() { document.getElementById("live-time").textContent = new Date().toLocaleTimeString("ar-SA"); } // أحدّث الوقت المباشر
+tickClock(); // أعرض الوقت أول مرة
+setInterval(tickClock, 1000); // أحدّث الوقت كل ثانية
+let token = localStorage.getItem("mahamiToken") || ""; // أقرأ رمز الجلسة المحفوظ
+let userName = localStorage.getItem("userName") || ""; // أقرأ اسم المستخدم
+let habits = []; // أجهز مصفوفة مهام اليوم
+let currentFilter = "all"; // أخزن الفلتر الحالي
+const habitList = document.getElementById("habit-list"); // أجيب قائمة المهام
+const emptyMessage = document.getElementById("empty-message"); // أجيب رسالة القائمة الفاضية
+async function api(path, options) { const opts = options || {}; opts.headers = { "Content-Type": "application/json", "Authorization": "Bearer " + token }; const res = await fetch(path, opts); const data = await res.json(); if (!res.ok) throw new Error(data.error || "صار خطأ"); return data; } // أتصل بالسيرفر مع رمز الجلسة
+function showGreeting() { document.getElementById("greeting").textContent = userName ? "أهلًا وسهلًا، " + userName + " 👋" : "أهلًا بك 👋"; } // أعرض رسالة الترحيب بالاسم
+function showApp() { document.getElementById("auth-box").classList.add("hidden"); document.getElementById("main-box").classList.remove("hidden"); showGreeting(); loadTasks(); loadReminders(); loadHistory(); } // أعرض التطبيق بعد الدخول
+async function auth(path) { const name = document.getElementById("auth-name").value.trim(); const email = document.getElementById("auth-email").value.trim(); const password = document.getElementById("auth-password").value; try { const data = await api(path, { method: "POST", body: JSON.stringify({ name: name, email: email, password: password }) }); token = data.token; userName = data.name; localStorage.setItem("mahamiToken", token); localStorage.setItem("userName", userName); showApp(); } catch (e) { const box = document.getElementById("auth-error"); box.textContent = e.message; box.classList.remove("hidden"); } } // أنشئ حسابًا أو أسجل الدخول
+document.getElementById("register-btn").addEventListener("click", function () { auth("/api/register"); }); // أربط زر إنشاء الحساب
+document.getElementById("login-btn").addEventListener("click", function () { auth("/api/login"); }); // أربط زر تسجيل الدخول
+document.getElementById("logout-btn").addEventListener("click", async function () { try { await api("/api/logout", { method: "POST", body: "{}" }); } catch (e) { token = ""; } token = ""; localStorage.removeItem("mahamiToken"); location.reload(); }); // أسجل الخروج وأمسح الجلسة
+async function loadTasks() { const data = await api("/api/tasks?date=" + todayStr); habits = data.tasks; renderHabits(); } // أجيب مهام اليوم من حسابي
+async function loadReminders() { const data = await api("/api/reminders"); const box = document.getElementById("reminder"); if (data.pending.length) { box.textContent = "تذكير: عندك " + data.pending.length + " مهمة ما أنجزتيها، ورحّلتها لك لليوم وبقيت مسجلة بيومها الأصلي."; box.classList.remove("hidden"); if ("Notification" in window && Notification.permission === "granted") new Notification("مهامي", { body: box.textContent }); } } // أعرض تذكير غير المنجز وأنبّه
+document.getElementById("notify-btn").addEventListener("click", function () { if ("Notification" in window) Notification.requestPermission(); }); // أطلب إذن التنبيه من المتصفح
+function renderHabits() { habitList.innerHTML = ""; habits.forEach(function (habit) { if (currentFilter === "done" && !habit.done) return; if (currentFilter === "todo" && habit.done) return; const li = document.createElement("li"); li.className = "habit" + (habit.done ? " done" : ""); const check = document.createElement("button"); check.className = "check-btn"; check.textContent = habit.done ? "✓" : ""; check.addEventListener("click", async function () { await api("/api/tasks/toggle", { method: "POST", body: JSON.stringify({ id: habit.id }) }); loadTasks(); }); const name = document.createElement("span"); name.className = "habit-name"; name.textContent = habit.name + (habit.carriedFrom ? " (مرحّلة من " + habit.carriedFrom + ")" : ""); const time = document.createElement("span"); time.className = "habit-time"; time.textContent = habit.time || ""; const del = document.createElement("button"); del.className = "delete-btn"; del.textContent = "🗑"; del.addEventListener("click", async function () { if (confirm("متأكدة تبين تحذفين: " + habit.name + "؟")) { await api("/api/tasks/delete", { method: "POST", body: JSON.stringify({ id: habit.id }) }); loadTasks(); } }); li.append(check, name, time, del); habitList.appendChild(li); }); emptyMessage.classList.toggle("hidden", habits.length !== 0); updateProgress(); } // أرسم المهام من المصفوفة مع الإنجاز والحذف
+function updateProgress() { const total = habits.length; const doneCount = habits.filter(function (h) { return h.done; }).length; const percent = total ? Math.round((doneCount / total) * 100) : 0; document.getElementById("progress-text").textContent = percent + "%"; document.getElementById("progress-fill").style.width = percent + "%"; document.getElementById("total-count").textContent = total; document.getElementById("done-count").textContent = doneCount; updateStreak(percent); } // أحسب العداد ونسبة الإنجاز
+function updateStreak(percent) { let streak = Number(localStorage.getItem("streak") || 0); const last = localStorage.getItem("lastStreakDate"); const yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1); if (last !== todayStr && last !== dateKey(yesterday)) streak = 0; if (percent === 100 && habits.length && last !== todayStr) { streak++; localStorage.setItem("streak", streak); localStorage.setItem("lastStreakDate", todayStr); } document.getElementById("streak-count").textContent = streak; } // أحسب الأيام المتتالية وأصفرها عند الانقطاع
+const habitForm = document.getElementById("habit-form"); // أجيب نموذج الإضافة
+habitForm.addEventListener("submit", async function (event) { event.preventDefault(); const input = document.getElementById("habit-input"); const name = input.value.trim(); const error = document.getElementById("form-error"); if (!name) { error.classList.remove("hidden"); return; } error.classList.add("hidden"); await api("/api/tasks", { method: "POST", body: JSON.stringify({ name: name, time: document.getElementById("habit-time").value, date: todayStr }) }); input.value = ""; loadTasks(); }); // أضيف مهمة جديدة بوقت اختياري
+document.querySelectorAll(".filter-btn").forEach(function (btn) { btn.addEventListener("click", function () { document.querySelectorAll(".filter-btn").forEach(function (b) { b.classList.remove("active"); }); btn.classList.add("active"); currentFilter = btn.dataset.filter; renderHabits(); }); }); // أربط أزرار الفلترة
+async function loadHistory() { const monthInput = document.getElementById("month-input"); if (!monthInput.value) monthInput.value = todayStr.slice(0, 7); const data = await api("/api/history?month=" + monthInput.value); document.getElementById("history-summary").textContent = "إنجاز الشهر: " + data.done + " من " + data.total; const box = document.getElementById("history-list"); box.innerHTML = ""; Object.keys(data.days).sort().forEach(function (day) { const div = document.createElement("div"); div.className = "day-box"; const title = document.createElement("strong"); title.textContent = day; div.appendChild(title); data.days[day].forEach(function (t) { const p = document.createElement("p"); p.textContent = (t.done ? "✓ أنجزت: " : "✗ ما أنجزت: ") + t.name; div.appendChild(p); }); box.appendChild(div); }); } // أعرض سجل الشهر يومًا بيوم
+document.getElementById("history-btn").addEventListener("click", loadHistory); // أربط زر عرض السجل
+if (token) showApp(); // أعرض التطبيق إن كنت مسجلة
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js"); // أسجل عامل الخدمة للتثبيت
+</script> <!-- أربط ملف الجافاسكربت -->
+</body> <!-- أنهي جسم الصفحة -->
+</html> <!-- أنهي المستند -->
